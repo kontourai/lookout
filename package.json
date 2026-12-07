@@ -53,9 +53,9 @@
     "@kontourai/traverse": "5.0.3"
   },
   "devDependencies": {
-    "@kontourai/flow-agents": "11.2.0",
+    "@kontourai/flow-agents": "11.2.1",
     "@kontourai/survey": "9.0.0",
-    "@kontourai/veritas": "1.12.2",
+    "@kontourai/veritas": "1.12.3",
     "@types/node": "^26.1.2",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
