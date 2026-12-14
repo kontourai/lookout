@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.11](https://github.com/kontourai/lookout/compare/v0.8.10...v0.8.11) (2026-12-14)
+
+
+### Features
+
+* identify repeated source outcomes across independent checks ([#148](https://github.com/kontourai/lookout/issues/148)) ([532ea11](https://github.com/kontourai/lookout/commit/532ea11f8df75ee02407151f4a4aeafdf0cbfe27))
+
 ## [0.8.10](https://github.com/kontourai/lookout/compare/v0.8.9...v0.8.10) (2026-12-14)
 
 
