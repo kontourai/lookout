@@ -148,3 +148,13 @@ observe-extract branching, and JSONL commands. Forage owns fetching, snapshot
 storage, and durable reference integrity; Traverse owns extraction. Trust-bundle authoring,
 Surface projection, notification, crawling, review/authority policy, and
 scheduling remain external.
+
+### Read patterns
+
+`readPattern(history, key)` describes consecutive observations of one source
+in newest-first order. The caller supplies a key for the source and its
+configuration, plus one attempt identifier per independent request. Reused
+results count once. An identity change or a contradictory observation breaks
+the chain. The caller may distinguish an empty extraction from an HTML shell
+when it has that evidence. A pattern does not establish that a fetch is safe,
+change the check result, authorize a renderer, or schedule another request.

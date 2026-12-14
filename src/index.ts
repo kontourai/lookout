@@ -115,3 +115,4 @@ export type {
   SemanticReviewKind,
   SemanticReviewWork,
 } from "./semantic-review-work.js";
+export { readPattern, type ReadSample, type ReadOutcome } from "./history.js";
