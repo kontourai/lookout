@@ -74,8 +74,11 @@ results rather than throwing.
   digest-addressed proposal continuity under
   `<cwd>/.kontourai/lookout/observations`. It validates same-source snapshot and
   check anchors, atomically advances one per-source pointer, and retains the two
-  newest valid committed observations. Missing means first run; corruption is a
-  typed error and never an empty baseline.
+  newest valid committed observations. A commit captures and validates the
+  serialized record before the first asynchronous write. Missing proposals
+  or gaps in row positions return `invalid-input` and preserve the last
+  readable observation. A missing prior means first run. Corruption returns
+  a typed error.
 - **Drift emission** (`DriftEmitter`): compares a genuine stored prior with a
   current caller-produced proposal observation and emits one neutral
   `DriftFact`/`ProposalDiffEvent` set per comparison — `events`, `facts`, and a
@@ -100,9 +103,12 @@ results rather than throwing.
 - **Observe-extract-diff composition** (`createObserveExtractDiff`): an
   additive, injected acquisition/extraction/recording composition. It records
   `unchanged-304` and `unchanged-hash` observations without calling extraction
-  when the capture matches the recorder's last extracted snapshot (same URL and
-  body hash); therefore no preparation or provider work occurs for unchanged
-  sources. An unchanged capture that was never extracted is extracted instead. A
+  when the capture matches the recorder's last extracted snapshot. Custom
+  coordinators can use `matchesLastExtraction` with the same trusted references.
+  Distinct captures must match on source, URL, body hash and decoding. If
+  extraction failed after a new capture was saved, retry extraction even
+  when the next fetch returns 304. Pass the prior incompleteness marker to retry
+  transient losses while avoiding repeated work for fixed extraction limits. A
   changed source retains its registered identity, prior/current snapshot refs,
   Traverse prepared-artifact identity, proposal-set observation, compact
   attempt record, and recorder-provided observation identities. Traverse's

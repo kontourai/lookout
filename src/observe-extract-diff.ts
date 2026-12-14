@@ -196,7 +196,7 @@ export function createObserveExtractDiff(options: ObserveExtractDiffOptions): Ob
         if (extracted !== null && (typeof extracted !== "string" || extracted === "")) {
           return { ok: false, error: error("dependency-contract", "Observation recorder returned an invalid last extracted snapshot reference") };
         }
-        if (extracted !== null && await sameCapture(options.snapshots, extracted, sourceSnapshot.currentSnapshotRef)) {
+        if (await matchesLastExtraction(options.snapshots, extracted, sourceSnapshot.currentSnapshotRef)) {
           return record(options.recorder, baseObservation(source, check, "unchanged", sourceSnapshot, null, null, null));
         }
         sourceSnapshot = { priorSnapshotRef: extracted, currentSnapshotRef: sourceSnapshot.currentSnapshotRef };
@@ -306,11 +306,20 @@ function observationSource(source: LookoutSource): ObserveExtractSource {
 }
 
 /**
- * Two references name the same capture content: same source, resource URL,
- * body hash, and text decoding. Same bytes under another declared charset are
- * other text, so they are a different capture.
+ * Can a caller skip extraction after an unchanged check? Pass the last
+ * successfully extracted reference and the current check reference. Identical
+ * nonempty references from those trusted sources need no read. Distinct
+ * references require stored captures with the same source, URL, bytes and
+ * text decoding. Pass any prior incompleteness so transient losses can retry.
+ * This comparison does not authenticate untrusted references.
  */
-async function sameCapture(store: SnapshotStore, left: string, right: string): Promise<boolean> {
+export async function matchesLastExtraction(
+  store: SnapshotStore,
+  left: string | null,
+  right: string,
+  incomplete?: ProposalSetIncompleteness,
+): Promise<boolean> {
+  if (!left || !right || (incomplete && !lossRecurs(incomplete))) return false;
   if (left === right) return true;
   const [a, b] = await Promise.all([resolveSnapshotSourceRef(store, left), resolveSnapshotSourceRef(store, right)]);
   if (!a.ok || !b.ok) return false;

@@ -33,6 +33,7 @@ import {
   admitSourceCheck,
   buildSemanticReviewWork,
   createObserveExtractDiff,
+  matchesLastExtraction,
   createObservationStore,
   type LookoutSource,
   type ProposalSetObservation,
@@ -44,6 +45,7 @@ void source;
 void observation;
 void buildSemanticReviewWork;
 void createObserveExtractDiff;
+void matchesLastExtraction;
 void createObservationStore;
 void admitSourceCapture;
 void admitSourceCheck;
