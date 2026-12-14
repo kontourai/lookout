@@ -361,3 +361,44 @@ test("a stored record that already carries valueNormalization still loads and ve
     assert.equal(next.ok, true);
   } finally { await rm(root, { recursive: true, force: true }); }
 });
+
+test("unreadable row positions and sparse proposals cannot replace the last readable observation", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "lookout-observations-"));
+  try {
+    const store = createObservationStore({ root });
+    const prior = await store.commit(input("snapshot-valid"), null);
+    assert.equal(prior.ok, true);
+    if (!prior.ok) return;
+    const next = input("snapshot-next");
+    const indexed = { ...typedProposal, fieldPath: "entries[].rows[].rate", pathIndices: [1, 0] };
+    const invalid = [
+      { ...next, observation: { ...next.observation, proposals: new Array<typeof indexed>(1) } },
+      proposalInput({ ...indexed, pathIndices: new Array<number>(2) }),
+      { ...next, recordedAt: "" },
+      { ...next, check: { ...next.check, checkedAt: "" } },
+    ];
+    for (const candidate of invalid) {
+      const result = await store.commit(candidate, prior.value.observationId);
+      assert.equal(result.ok, false);
+      if (!result.ok) assert.equal(result.error.kind, "invalid-input");
+      assert.deepEqual(await store.loadLatest("source-a"), prior);
+    }
+    const saved = await store.commit(proposalInput(indexed), prior.value.observationId);
+    assert.equal(saved.ok, true);
+    assert.deepEqual(await store.loadLatest("source-a"), saved);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test("the saved row belongs to the input at commit time", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "lookout-observations-"));
+  try {
+    const store = createObservationStore({ root });
+    const positions = [1, 0];
+    const pending = store.commit(proposalInput({ ...typedProposal, fieldPath: "entries[].rows[].rate", pathIndices: positions }), null);
+    positions[0] = 2;
+    const saved = await pending;
+    assert.equal(saved.ok, true);
+    if (saved.ok) assert.deepEqual(saved.value.proposals[0].pathIndices, [1, 0]);
+    assert.deepEqual(await store.loadLatest("source-a"), saved);
+  } finally { await rm(root, { recursive: true, force: true }); }
+});

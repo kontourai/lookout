@@ -7,8 +7,9 @@ import type {
 } from "@kontourai/traverse";
 import { createPreparedArtifact } from "@kontourai/traverse";
 import { createInMemorySnapshotStore } from "@kontourai/forage";
-import { createObserveExtractDiff, extractedSnapshotRef, type ObserveExtractObservation, type ObserveExtractRecorder } from "../src/index.js";
-import { source } from "./helpers.js";
+import { createObserveExtractDiff, extractedSnapshotRef, matchesLastExtraction, type ObserveExtractObservation, type ObserveExtractRecorder } from "../src/index.js";
+import { memoryStore, snapshot, source } from "./helpers.js";
+import { buildSnapshotSourceRef } from "@kontourai/forage/fetch";
 
 const artifactFor = (snapshotRef: string): PreparedArtifact => createPreparedArtifact("hello world", {
   preparationMode: "text",
@@ -233,4 +234,21 @@ test("a composition without a snapshot store is refused when created", () => {
   const options = { acquisition: { async check() { throw new Error("not reached"); } }, extraction: { async extract() { throw new Error("not reached"); } }, recorder: recorder() };
   assert.throws(() => createObserveExtractDiff(options as unknown as Parameters<typeof createObserveExtractDiff>[0]), /requires snapshots/);
   assert.throws(() => createObserveExtractDiff({ ...options, snapshots: {} } as unknown as Parameters<typeof createObserveExtractDiff>[0]), /requires snapshots/);
+});
+
+test("an unchanged fetch can only skip previously extracted content", async () => {
+  const prior = snapshot("source-a", "original");
+  const repeat = snapshot("source-a", "original", { fetchedAt: "2026-07-11T12:00:00.000Z" });
+  const unread = snapshot("source-a", "new", { fetchedAt: "2026-07-12T12:00:00.000Z" });
+  const moved = snapshot("source-a", "original", { url: "https://example.test/new", fetchedAt: "2026-07-13T12:00:00.000Z" });
+  const store = memoryStore([prior, repeat, unread, moved]);
+  const ref = buildSnapshotSourceRef(prior);
+  assert.equal(await matchesLastExtraction(store, null, ref), false);
+  assert.equal(await matchesLastExtraction(store, ref, ref), true);
+  assert.equal(await matchesLastExtraction(store, ref, ref, { reason: "provider-failure" }), false);
+  assert.equal(await matchesLastExtraction(store, ref, ref, { reason: "max-chunks" }), true);
+  assert.equal(await matchesLastExtraction(store, ref, buildSnapshotSourceRef(repeat)), true);
+  assert.equal(await matchesLastExtraction(store, ref, buildSnapshotSourceRef(unread)), false);
+  assert.equal(await matchesLastExtraction(store, ref, buildSnapshotSourceRef(moved)), false);
+  assert.equal(await matchesLastExtraction(memoryStore(), ref, buildSnapshotSourceRef(repeat)), false);
 });

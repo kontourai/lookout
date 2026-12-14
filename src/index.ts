@@ -85,7 +85,7 @@ export { createDriftEmitter } from "./drift-emission.js";
 export type { BaselineEstablishedFact, CreateDriftEmitterOptions, DriftEmitter, DriftError, DriftErrorKind, DriftFact, DriftResult, DriftSuccess, EmitDriftInput, PriorTextPreparation, PriorTextStatus, PriorTextUnavailableReason } from "./drift-emission.js";
 export { checkSchemaCoverage } from "./coverage.js";
 export type { SchemaCoverageGap, SchemaCoverageResult } from "./coverage.js";
-export { createObserveExtractDiff, extractedSnapshotRef } from "./observe-extract-diff.js";
+export { createObserveExtractDiff, extractedSnapshotRef, matchesLastExtraction } from "./observe-extract-diff.js";
 export type {
   ObserveExtractAcquisition,
   ObserveExtractAttempt,

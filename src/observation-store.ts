@@ -355,10 +355,25 @@ export function createObservationStore(options: CreateObservationStoreOptions = 
   }
 
   async function commit(input: ProposalObservationRecordInput, expectedPriorId: string | null): Promise<ObservationStoreResult<StoredProposalObservation>> {
-    let made: ObservationStoreResult<StoredProposalObservationV2>;
-    try { options.faults?.beforeSerialize?.(); made = buildRecord(input); } catch (cause) { return { ok: false, error: { kind: "invalid-input", message: "Observation serialization failed", cause } }; }
-    if (!made.ok) return made;
-    const record = made.value; const dir = path.join(root, record.sourceKey); const lockPath = path.join(dir, ".lock");
+    // Snapshot the exact bytes before yielding. JSON can turn holes in an
+    // index array into nulls, and the caller still owns the input objects.
+    // A successful commit must leave a record the same reader can load.
+    let recordBytes: string;
+    let record: StoredProposalObservation;
+    try {
+      options.faults?.beforeSerialize?.();
+      const made = buildRecord(input);
+      if (!made.ok) return made;
+      recordBytes = canonical(made.value);
+      const checked = validate(JSON.parse(recordBytes), made.value.sourceId);
+      if (!checked.ok) {
+        return { ok: false, error: { kind: "invalid-input", message: "Serialized observation failed validation" } };
+      }
+      record = checked.value;
+    } catch (cause) {
+      return { ok: false, error: { kind: "invalid-input", message: "Observation serialization failed", cause } };
+    }
+    const dir = path.join(root, record.sourceKey); const lockPath = path.join(dir, ".lock");
     try { await rejectSymlink(root); await mkdir(root, { recursive: true }); await rejectSymlink(root, false); await rejectSymlink(dir); await mkdir(dir, { recursive: true }); await rejectSymlink(dir, false); await rejectSymlink(lockPath); }
     catch (cause) { return { ok: false, error: { kind: "io-error", message: "Could not prepare observation directory", cause } }; }
     let lock;
@@ -369,7 +384,6 @@ export function createObservationStore(options: CreateObservationStoreOptions = 
       const current = await loadLatest(record.sourceId);
       if (!current.ok) return current;
       if ((current.value?.observationId ?? null) !== expectedPriorId) return { ok: false, error: { kind: "continuity-conflict", message: "Latest observation changed before commit" } };
-      const recordBytes = canonical(record);
       try { await rejectSymlink(recordPath); const existing = await readFile(recordPath, "utf8"); if (existing !== recordBytes) return { ok: false, error: { kind: "corrupt-state", message: "Digest-addressed record already exists with different bytes" } }; }
       catch (cause) {
         if ((cause as NodeJS.ErrnoException).code !== "ENOENT") throw cause;
