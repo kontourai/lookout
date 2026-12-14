@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.8.10](https://github.com/kontourai/lookout/compare/v0.8.9...v0.8.10) (2026-12-14)
+
+
+### Fixes
+
+* validate stored observations and expose safe extraction reuse ([#147](https://github.com/kontourai/lookout/issues/147)) ([86f6e1a](https://github.com/kontourai/lookout/commit/86f6e1a9a8358c4edd4036093c6e72fe47bad777))
+
+
+### Documentation
+
+* map source changes to canonical contract guides ([#134](https://github.com/kontourai/lookout/issues/134)) ([a0cb4af](https://github.com/kontourai/lookout/commit/a0cb4af422d9acf69fef50f6b97de03c152a279d))
+
 ## [0.8.9](https://github.com/kontourai/lookout/compare/v0.8.8...v0.8.9) (2026-10-16)
 
 
