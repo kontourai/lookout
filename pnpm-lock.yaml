@@ -12,11 +12,11 @@ importers:
         specifier: 0.8.1
         version: 0.8.1
       '@kontourai/forage':
-        specifier: 1.0.2
-        version: 1.0.2
+        specifier: 1.0.3
+        version: 1.0.3
       '@kontourai/traverse':
-        specifier: 5.0.9
-        version: 5.0.9(@anthropic-ai/sdk@1.11.0(zod@4.6.7))(@kontourai/relay@0.8.0(@ai-sdk/provider@4.0.4)(@anthropic-ai/sdk@1.11.0(zod@4.6.7)))(typescript@7.0.2)
+        specifier: 5.1.5
+        version: 5.1.5(@anthropic-ai/sdk@1.11.0(zod@4.6.7))(@kontourai/relay@0.8.0(@ai-sdk/provider@4.0.4)(@anthropic-ai/sdk@1.11.0(zod@4.6.7)))(typescript@7.0.2)
     devDependencies:
       '@kontourai/flow-agents':
         specifier: 11.2.0
@@ -282,17 +282,8 @@ packages:
       playwright:
         optional: true
 
-  '@kontourai/forage@1.0.1':
-    resolution: {integrity: sha512-sC7NQ57GjTk6CGiReCgxfG8EB4zFHkhZzXtTkNaisN2Fn4Ehi44a1YCaA1C8od6nvBxGE9eCcGJnWDnG5lhQ4A==}
-    engines: {node: '>=22'}
-    peerDependencies:
-      playwright: '>=1.40.0'
-    peerDependenciesMeta:
-      playwright:
-        optional: true
-
-  '@kontourai/forage@1.0.2':
-    resolution: {integrity: sha512-KJ/g2mRKMvG6LHX42jRqOQyNLPWbWR0JulKYmubq0ZsAlOgykutDNxOv1L//dg8ruAFO6zpE9XiV+8UE9tIKUg==}
+  '@kontourai/forage@1.0.3':
+    resolution: {integrity: sha512-ULyPs/4aYJLUH3tjgb2BANAYNJfQUp6uR/dkeUljF6RiE7KelWluH9knVPNTU9wbrn8Nhujo538qt7wFAnxDZg==}
     engines: {node: '>=22'}
     peerDependencies:
       playwright: '>=1.40.0'
@@ -365,8 +356,8 @@ packages:
       typescript:
         optional: true
 
-  '@kontourai/traverse@5.0.9':
-    resolution: {integrity: sha512-LRrRCdIvRqL5K8gIW15UmTIDZjAoHb9Ng/10K2ZPI5lLGVceTs0ed+ObiluLXP1OUmoImwqCzprhp3DG8KS/LQ==}
+  '@kontourai/traverse@5.1.5':
+    resolution: {integrity: sha512-9JPEV+Ai40SRHbA43FEjIkmSaJX7JSgHurThD92FNlHoPqW06s6yZQR1ndhVcJFy+MZDOd1pObhcK6yJD1QpBQ==}
     engines: {node: '>=22'}
     peerDependencies:
       '@anthropic-ai/sdk': '>=0.20.0'
@@ -833,6 +824,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   gopd@1.2.0:
     resolution: {integrity: sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg==}
@@ -1409,9 +1401,7 @@ snapshots:
 
   '@kontourai/forage@0.4.1': {}
 
-  '@kontourai/forage@1.0.1': {}
-
-  '@kontourai/forage@1.0.2': {}
+  '@kontourai/forage@1.0.3': {}
 
   '@kontourai/plumb@0.2.0': {}
 
@@ -1453,7 +1443,7 @@ snapshots:
 
   '@kontourai/traverse@5.0.3(@anthropic-ai/sdk@1.11.0(zod@4.6.7))(@kontourai/relay@0.8.0(@ai-sdk/provider@4.0.4)(@anthropic-ai/sdk@1.11.0(zod@4.6.7)))(typescript@7.0.2)':
     dependencies:
-      '@kontourai/forage': 1.0.1
+      '@kontourai/forage': 1.0.3
       linkedom: 0.18.13
       turndown: 7.2.4
     optionalDependencies:
@@ -1464,9 +1454,9 @@ snapshots:
       - canvas
       - playwright
 
-  '@kontourai/traverse@5.0.9(@anthropic-ai/sdk@1.11.0(zod@4.6.7))(@kontourai/relay@0.8.0(@ai-sdk/provider@4.0.4)(@anthropic-ai/sdk@1.11.0(zod@4.6.7)))(typescript@7.0.2)':
+  '@kontourai/traverse@5.1.5(@anthropic-ai/sdk@1.11.0(zod@4.6.7))(@kontourai/relay@0.8.0(@ai-sdk/provider@4.0.4)(@anthropic-ai/sdk@1.11.0(zod@4.6.7)))(typescript@7.0.2)':
     dependencies:
-      '@kontourai/forage': 1.0.2
+      '@kontourai/forage': 1.0.3
       linkedom: 0.18.13
       turndown: 7.2.4
     optionalDependencies:

@@ -88,11 +88,12 @@ Forage snapshots. The decisions that shape the observable contract:
   into a fetch/render policy and never adds retries/robots/redirects — those
   remain Forage's. Render wiring remains deferred.
 
-- **Dependency gates.** Exact replay requires `@kontourai/forage >= 0.4.0`, the
-  first release containing canonical durable-reference resolution. Forage also
-  owns validator-scoped revalidation for trustworthy `unchanged-304` results.
-  Lookout exact-pins `@kontourai/traverse@0.14.1` separately for its schema and
-  extraction-proposal contracts.
+- **Dependency gates.** Lookout pins Forage and Traverse to the exact versions
+  in `package.json`. Forage owns durable snapshot references and validator
+  checks for `unchanged-304`. Starting with Forage 1.0.3, a failed robots.txt
+  lookup no longer grants access to a later source on the same origin. The
+  next check requests the rules again and reports a denial as a Forage error.
+  Traverse supplies the schema and extraction proposal contracts.
 
 ## Boundary
 
