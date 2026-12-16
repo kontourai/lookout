@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.12](https://github.com/kontourai/lookout/compare/v0.8.11...v0.8.12) (2026-12-16)
+
+
+### Fixes
+
+* recheck crawl permissions between registered sources ([#150](https://github.com/kontourai/lookout/issues/150)) ([65f1100](https://github.com/kontourai/lookout/commit/65f11006b51d1088765ceb9f05edc25a2323824b))
+
 ## [0.8.11](https://github.com/kontourai/lookout/compare/v0.8.10...v0.8.11) (2026-12-14)
 
 
