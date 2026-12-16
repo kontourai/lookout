@@ -148,6 +148,36 @@ test("registered-source SSRF: a link-local/metadata target is refused by the def
   assert.equal(store.puts.length, 0);
 });
 
+test("a failed robots lookup cannot authorize the next registered source", async () => {
+  const store = memoryStore();
+  const pages: string[] = [];
+  let lookups = 0;
+  const runner = createCheckRunner({
+    store,
+    fetchOptions: {
+      sleep: async () => {},
+      robotsCache: new Map(),
+      politenessState: new Map(),
+      fetch: async (url) => {
+        if (url === "https://example.test/robots.txt") {
+          if (++lookups === 1) return new Response("", { status: 503 });
+          return new Response("User-agent: *\nDisallow: /second");
+        }
+        pages.push(url);
+        return new Response("Document");
+      },
+    },
+  });
+  const [first, second] = await runner.checkAll([source("first"), source("second")]);
+  assert.equal(first.kind, "changed");
+  assert.equal(lookups, 2);
+  assert.deepEqual(pages, ["https://example.test/first"]);
+  assert.equal(second.kind, "error");
+  if (second.kind !== "error" || second.origin !== "forage") assert.fail("expected a Forage refusal");
+  assert.equal(second.error.kind, "robots-denied");
+  assert.deepEqual(store.puts.map((item) => item.sourceId), ["first"]);
+});
+
 test("AC4 Forage network error is preserved and check never rejects", async () => {
   const error = { kind: "network" as const, message: "connection reset" };
   const result = await createCheckRunner({ store: memoryStore(), fetchSource: async () => ({ error }) }).check(source());
