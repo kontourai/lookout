@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.13](https://github.com/kontourai/lookout/compare/v0.8.12...v0.8.13) (2026-12-17)
+
+
+### Fixes
+
+* move to Traverse 5.1.6 so prepared text keeps a page's title block ([#152](https://github.com/kontourai/lookout/issues/152)) ([ddd89c2](https://github.com/kontourai/lookout/commit/ddd89c2758be1947abcb926aab5b30bb169184bc))
+
 ## [0.8.12](https://github.com/kontourai/lookout/compare/v0.8.11...v0.8.12) (2026-12-16)
 
 
