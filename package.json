@@ -50,7 +50,7 @@
   "dependencies": {
     "@kontourai/datum": "0.8.1",
     "@kontourai/forage": "1.0.3",
-    "@kontourai/traverse": "5.1.5"
+    "@kontourai/traverse": "5.1.6"
   },
   "devDependencies": {
     "@kontourai/flow-agents": "11.2.0",
