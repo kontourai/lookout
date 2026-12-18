@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.14](https://github.com/kontourai/lookout/compare/v0.8.13...v0.8.14) (2026-12-18)
+
+
+### Fixes
+
+* move to Traverse 5.1.7 so a page that fits one request is read whole ([#154](https://github.com/kontourai/lookout/issues/154)) ([42bbe83](https://github.com/kontourai/lookout/commit/42bbe837fdfc2a38c68aace42eec6e57bca2c852))
+
 ## [0.8.13](https://github.com/kontourai/lookout/compare/v0.8.12...v0.8.13) (2026-12-17)
 
 
