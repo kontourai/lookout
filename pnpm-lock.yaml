@@ -15,8 +15,8 @@ importers:
         specifier: 1.0.3
         version: 1.0.3
       '@kontourai/traverse':
-        specifier: 5.1.6
-        version: 5.1.6(@anthropic-ai/sdk@1.11.0(zod@4.6.7))(@kontourai/relay@0.8.0(@ai-sdk/provider@4.0.4)(@anthropic-ai/sdk@1.11.0(zod@4.6.7)))(typescript@7.0.2)
+        specifier: 5.1.7
+        version: 5.1.7(@anthropic-ai/sdk@1.11.0(zod@4.6.7))(@kontourai/relay@0.8.0(@ai-sdk/provider@4.0.4)(@anthropic-ai/sdk@1.11.0(zod@4.6.7)))(typescript@7.0.2)
     devDependencies:
       '@kontourai/flow-agents':
         specifier: 11.2.0
@@ -356,8 +356,8 @@ packages:
       typescript:
         optional: true
 
-  '@kontourai/traverse@5.1.6':
-    resolution: {integrity: sha512-wVR8je9bxVyh0MYvX4xGqz5YS/WaN2N56uv6HdSNlqhGdwFejfd+GK/taFTnDIxEh8ZLR/KrKsNmR4yLGxRy3w==}
+  '@kontourai/traverse@5.1.7':
+    resolution: {integrity: sha512-7vCiKnaoZjIn/TFEpyNZpPA9K6GEd2pE45Yjw2NpPHoEY/q6xcXxPLZQEl1ETMCuoMbsnj07rgq36qChVTUNVQ==}
     engines: {node: '>=22'}
     peerDependencies:
       '@anthropic-ai/sdk': '>=0.20.0'
@@ -1454,7 +1454,7 @@ snapshots:
       - canvas
       - playwright
 
-  '@kontourai/traverse@5.1.6(@anthropic-ai/sdk@1.11.0(zod@4.6.7))(@kontourai/relay@0.8.0(@ai-sdk/provider@4.0.4)(@anthropic-ai/sdk@1.11.0(zod@4.6.7)))(typescript@7.0.2)':
+  '@kontourai/traverse@5.1.7(@anthropic-ai/sdk@1.11.0(zod@4.6.7))(@kontourai/relay@0.8.0(@ai-sdk/provider@4.0.4)(@anthropic-ai/sdk@1.11.0(zod@4.6.7)))(typescript@7.0.2)':
     dependencies:
       '@kontourai/forage': 1.0.3
       linkedom: 0.18.13
