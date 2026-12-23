@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.15](https://github.com/kontourai/lookout/compare/v0.8.14...v0.8.15) (2026-12-23)
+
+
+### Fixes
+
+* move to Forage 1.1 and Traverse 5.2 so robots.txt wildcards are followed ([#158](https://github.com/kontourai/lookout/issues/158)) ([e27e80a](https://github.com/kontourai/lookout/commit/e27e80a09c58302e8de8e7fd59701a103984ac1f))
+
 ## [0.8.14](https://github.com/kontourai/lookout/compare/v0.8.13...v0.8.14) (2026-12-18)
 
 
