@@ -12,11 +12,11 @@ importers:
         specifier: 0.8.1
         version: 0.8.1
       '@kontourai/forage':
-        specifier: 1.0.3
-        version: 1.0.3
+        specifier: 1.1.0
+        version: 1.1.0
       '@kontourai/traverse':
-        specifier: 5.1.7
-        version: 5.1.7(@anthropic-ai/sdk@1.11.0(zod@4.6.7))(@kontourai/relay@0.8.0(@ai-sdk/provider@4.0.4)(@anthropic-ai/sdk@1.11.0(zod@4.6.7)))(typescript@7.0.2)
+        specifier: 5.2.0
+        version: 5.2.0(@anthropic-ai/sdk@1.11.0(zod@4.6.7))(@kontourai/relay@0.8.0(@ai-sdk/provider@4.0.4)(@anthropic-ai/sdk@1.11.0(zod@4.6.7)))(typescript@7.0.2)
     devDependencies:
       '@kontourai/flow-agents':
         specifier: 11.2.0
@@ -282,8 +282,8 @@ packages:
       playwright:
         optional: true
 
-  '@kontourai/forage@1.0.3':
-    resolution: {integrity: sha512-ULyPs/4aYJLUH3tjgb2BANAYNJfQUp6uR/dkeUljF6RiE7KelWluH9knVPNTU9wbrn8Nhujo538qt7wFAnxDZg==}
+  '@kontourai/forage@1.1.0':
+    resolution: {integrity: sha512-/tCwlQFx/j3rz1ThbKpIJMhfmHMCACkRIUD3knZxUmSaDP6xYQBvGP/eHFBRhqKsDXyNUzpafhxcM1bhQ7ul/A==}
     engines: {node: '>=22'}
     peerDependencies:
       playwright: '>=1.40.0'
@@ -356,8 +356,8 @@ packages:
       typescript:
         optional: true
 
-  '@kontourai/traverse@5.1.7':
-    resolution: {integrity: sha512-7vCiKnaoZjIn/TFEpyNZpPA9K6GEd2pE45Yjw2NpPHoEY/q6xcXxPLZQEl1ETMCuoMbsnj07rgq36qChVTUNVQ==}
+  '@kontourai/traverse@5.2.0':
+    resolution: {integrity: sha512-ybdGLNdVgLyp5lKcp3W7UMCq9L9VJItrfRoQ6T+HibL2gf1tF9XSXc8p5OTuWxgCMf13s9vbzKoqybqjxRPPSw==}
     engines: {node: '>=22'}
     peerDependencies:
       '@anthropic-ai/sdk': '>=0.20.0'
@@ -1401,7 +1401,7 @@ snapshots:
 
   '@kontourai/forage@0.4.1': {}
 
-  '@kontourai/forage@1.0.3': {}
+  '@kontourai/forage@1.1.0': {}
 
   '@kontourai/plumb@0.2.0': {}
 
@@ -1443,7 +1443,7 @@ snapshots:
 
   '@kontourai/traverse@5.0.3(@anthropic-ai/sdk@1.11.0(zod@4.6.7))(@kontourai/relay@0.8.0(@ai-sdk/provider@4.0.4)(@anthropic-ai/sdk@1.11.0(zod@4.6.7)))(typescript@7.0.2)':
     dependencies:
-      '@kontourai/forage': 1.0.3
+      '@kontourai/forage': 1.1.0
       linkedom: 0.18.13
       turndown: 7.2.4
     optionalDependencies:
@@ -1454,9 +1454,9 @@ snapshots:
       - canvas
       - playwright
 
-  '@kontourai/traverse@5.1.7(@anthropic-ai/sdk@1.11.0(zod@4.6.7))(@kontourai/relay@0.8.0(@ai-sdk/provider@4.0.4)(@anthropic-ai/sdk@1.11.0(zod@4.6.7)))(typescript@7.0.2)':
+  '@kontourai/traverse@5.2.0(@anthropic-ai/sdk@1.11.0(zod@4.6.7))(@kontourai/relay@0.8.0(@ai-sdk/provider@4.0.4)(@anthropic-ai/sdk@1.11.0(zod@4.6.7)))(typescript@7.0.2)':
     dependencies:
-      '@kontourai/forage': 1.0.3
+      '@kontourai/forage': 1.1.0
       linkedom: 0.18.13
       turndown: 7.2.4
     optionalDependencies:
